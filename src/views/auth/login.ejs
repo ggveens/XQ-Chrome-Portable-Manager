@@ -1,0 +1,102 @@
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --border: #2a2d3e;
+    --accent: #4f8ef7;
+    --accent2: #7c3aed;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --danger: #ef4444;
+    --radius: 14px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .login-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+  }
+
+  .logo { text-align: center; margin-bottom: 2rem; }
+  .logo-icon { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+  .logo h1 {
+    font-size: 1.4rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .logo p { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+  .form-group { margin-bottom: 1.25rem; }
+  label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 500; }
+
+  input[type="password"] {
+    width: 100%; background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text); padding: 0.75rem 1rem;
+    border-radius: 8px; font-size: 1rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="password"]:focus { border-color: var(--accent); }
+
+  .btn-login {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; border: none; padding: 0.85rem;
+    border-radius: 8px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-login:hover { opacity: 0.9; }
+  .btn-login:active { transform: scale(0.98); }
+
+  .error {
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: var(--danger); padding: 0.75rem 1rem;
+    border-radius: 8px; font-size: 0.875rem;
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .hint { text-align: center; margin-top: 1.25rem; font-size: 0.78rem; color: var(--text-muted); }
+</style>
+
+<body>
+  <div class="login-card">
+    <div class="logo">
+      <span class="logo-icon">🌐</span>
+      <h1>XQ Chrome Manager</h1>
+      <p>Quản lý Chrome Profile chuyên nghiệp</p>
+    </div>
+
+    <% if (error) { %>
+      <div class="error">⚠️ <%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/login">
+      <div class="form-group">
+        <label for="password">Mật khẩu Dashboard</label>
+        <input type="password" id="password" name="password" placeholder="Nhập mật khẩu..." autofocus required>
+      </div>
+      <button type="submit" class="btn-login">🔐 Đăng nhập</button>
+    </form>
+
+    <p class="hint">Mặc định: <code>admin123</code> · Đổi trong Settings</p>
+  </div>
+</body>

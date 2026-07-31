@@ -1,0 +1,640 @@
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #1c2333;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent2: #a371f7;
+      --accent3: #3fb950;
+      --warn: #e3b341;
+      --danger: #f85149;
+      --text: #c9d1d9;
+      --text-muted: #8b949e;
+      --text-bright: #f0f6fc;
+      --radius: 14px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* ─── Header ─────────────────── */
+    .brand {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .brand-logo {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    .brand h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-bright);
+    }
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ─── Card ───────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    /* ─── Code Input ─────────────── */
+    .code-inputs {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .code-digit {
+      width: 52px;
+      height: 64px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      text-align: center;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-bright);
+      outline: none;
+      caret-color: var(--accent);
+      transition: border-color 0.15s;
+    }
+    .code-digit:focus { border-color: var(--accent); }
+    .code-digit.filled { border-color: var(--accent2); }
+    .code-digit.error  { border-color: var(--danger); animation: shake 0.3s; }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25%     { transform: translateX(-4px); }
+      75%     { transform: translateX(4px); }
+    }
+
+    .code-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .code-name-group {
+      margin-bottom: 1.5rem;
+    }
+    .code-name-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+    .code-name-input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .code-name-input:focus { border-color: var(--accent); }
+
+    /* ─── Buttons ────────────────── */
+    .btn {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .btn-primary { background: var(--accent); color: #0d1117; }
+    .btn-primary:hover:not(:disabled) { background: #79c0ff; }
+    .btn-success { background: var(--accent3); color: #0d1117; }
+    .btn-success:hover:not(:disabled) { opacity: 0.85; }
+    .btn-danger  { background: var(--danger);  color: #fff; }
+    .btn-danger:hover:not(:disabled)  { opacity: 0.85; }
+    .btn-ghost   { background: var(--surface2); color: var(--text-muted); border: 1px solid var(--border); margin-top: 0.5rem; }
+    .btn-ghost:hover { color: var(--text); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ─── Preview card ───────────── */
+    .preview-workspace {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .preview-avatar {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+    .preview-info h4 { font-size: 1rem; font-weight: 600; color: var(--text-bright); }
+    .preview-info p  { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+
+    .permission-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+    .perm-tag {
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 100px;
+      background: rgba(88,166,255,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(88,166,255,0.2);
+    }
+
+    /* ─── Steps animation ────────── */
+    .steps {
+      margin-bottom: 1.5rem;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 0.4rem;
+      transition: background 0.2s;
+    }
+    .step.pending  { color: var(--text-muted); }
+    .step.running  { background: rgba(88,166,255,0.08); color: var(--accent); }
+    .step.done     { background: rgba(63,185,80,0.08); color: var(--accent3); }
+    .step.failed   { background: rgba(248,81,73,0.08); color: var(--danger); }
+
+    .step-icon { font-size: 1.1rem; width: 24px; text-align: center; flex-shrink: 0; }
+    .step-label { font-size: 0.875rem; font-weight: 500; flex: 1; }
+    .step-status { font-size: 0.75rem; }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(88,166,255,0.3);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── Session running ────────── */
+    .session-running {
+      text-align: center;
+    }
+    .session-avatar-big {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+    .session-running h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin-bottom: 0.4rem;
+    }
+    .session-running p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--accent3);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+    /* ─── Error / toast ──────────── */
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .alert-error   { background: rgba(248,81,73,0.1); border: 1px solid rgba(248,81,73,0.25); color: var(--danger); }
+    .alert-success { background: rgba(63,185,80,0.1);  border: 1px solid rgba(63,185,80,0.25);  color: var(--accent3); }
+
+    /* ─── Sections ───────────────── */
+    .section { display: none; }
+    .section.active { display: block; }
+  </style>
+
+<body>
+
+<div class="container">
+
+  <!-- Brand -->
+  <div class="brand">
+    <div class="brand-logo">🌐</div>
+    <h1>XQ Chrome Workspace</h1>
+    <p>Tham gia phòng học bằng mã 6 số</p>
+  </div>
+
+  <!-- ─── Section 1: Nhập code ─────────────── -->
+  <div class="card section active" id="sec-code">
+    <p class="card-title">🔑 Nhập mã tham gia</p>
+
+    <div class="code-inputs" id="code-inputs">
+      <input class="code-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" id="d0">
+      <input class="code-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" id="d1">
+      <input class="code-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" id="d2">
+      <input class="code-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" id="d3">
+      <input class="code-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" id="d4">
+      <input class="code-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" id="d5">
+    </div>
+    <p class="code-hint">Nhập mã 6 chữ số do giáo viên cung cấp</p>
+
+    <div class="code-name-group">
+      <label class="code-name-label">Tên của bạn (tuỳ chọn)</label>
+      <input class="code-name-input" id="client-name" type="text" placeholder="VD: Nguyễn Văn A, student01...">
+    </div>
+
+    <div id="code-alert"></div>
+
+    <button class="btn btn-primary" id="btn-check" onclick="checkCode()" disabled>
+      🔍 Kiểm tra mã
+    </button>
+  </div>
+
+  <!-- ─── Section 2: Preview workspace ────── -->
+  <div class="card section" id="sec-preview">
+    <p class="card-title">👁 Xem trước Workspace</p>
+
+    <div class="preview-workspace" id="preview-info">
+      <div class="preview-avatar" id="preview-avatar">🦁</div>
+      <div class="preview-info">
+        <h4 id="preview-name">--</h4>
+        <p id="preview-desc">--</p>
+        <div class="permission-tags" id="preview-perms"></div>
+      </div>
+    </div>
+
+    <div id="preview-alert"></div>
+
+    <button class="btn btn-success" id="btn-join" onclick="joinWorkspace()">
+      🚀 Tham gia Workspace
+    </button>
+    <button class="btn btn-ghost" onclick="goBack()">← Quay lại</button>
+  </div>
+
+  <!-- ─── Section 3: Đang join (5 bước) ───── -->
+  <div class="card section" id="sec-joining">
+    <p class="card-title">⚙️ Đang khởi động...</p>
+
+    <div class="steps">
+      <div class="step pending" id="step-0">
+        <span class="step-icon">🔑</span>
+        <span class="step-label">Kiểm tra mã</span>
+        <span class="step-status" id="step-0-status">Chờ...</span>
+      </div>
+      <div class="step pending" id="step-1">
+        <span class="step-icon">🔐</span>
+        <span class="step-label">Kiểm tra quyền</span>
+        <span class="step-status" id="step-1-status">Chờ...</span>
+      </div>
+      <div class="step pending" id="step-2">
+        <span class="step-icon">🔄</span>
+        <span class="step-label">Clone Workspace</span>
+        <span class="step-status" id="step-2-status">Chờ...</span>
+      </div>
+      <div class="step pending" id="step-3">
+        <span class="step-icon">🌐</span>
+        <span class="step-label">Launch Chrome</span>
+        <span class="step-status" id="step-3-status">Chờ...</span>
+      </div>
+      <div class="step pending" id="step-4">
+        <span class="step-icon">✅</span>
+        <span class="step-label">Tiếp tục Workspace</span>
+        <span class="step-status" id="step-4-status">Chờ...</span>
+      </div>
+    </div>
+
+    <div id="joining-alert"></div>
+  </div>
+
+  <!-- ─── Section 4: Đang chạy ─────────────── -->
+  <div class="card section" id="sec-running">
+    <div class="session-running">
+      <div class="session-avatar-big" id="run-avatar">🦁</div>
+      <h3 id="run-name">Workspace đang chạy</h3>
+      <p>
+        <span class="live-dot"></span> Chrome đã được mở với bản clone riêng của bạn.<br>
+        Bản gốc của workspace không bị thay đổi.<br>
+        <strong style="color:var(--warn)">Nhấn "Đóng Session" khi xong để giải phóng tài nguyên.</strong>
+      </p>
+      <button class="btn btn-danger" onclick="closeSession()">
+        ⏹ Đóng Session & Xóa clone
+      </button>
+    </div>
+  </div>
+
+  <!-- ─── Section 5: Đã đóng ───────────────── -->
+  <div class="card section" id="sec-closed">
+    <div style="text-align:center">
+      <div style="font-size:3rem;margin-bottom:1rem">✅</div>
+      <h3 style="font-size:1rem;color:var(--text-bright);margin-bottom:0.5rem">Session đã đóng</h3>
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1.5rem">
+        Chrome đã tắt, dữ liệu clone đã được xóa.<br>
+        Bản gốc workspace hoàn toàn nguyên vẹn.
+      </p>
+      <button class="btn btn-ghost" style="width:auto;padding:0.6rem 1.5rem" onclick="location.reload()">
+        🔄 Tham gia lại
+      </button>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  // ─── State ────────────────────────────────────────────────────
+  let currentCode = '';
+  let currentShare = null;
+  let currentSession = null;
+
+  // ─── Socket.IO ────────────────────────────────────────────────
+  const socket = io();
+
+  socket.on('share:chrome:closed', ({ id }) => {
+    if (currentSession && id === `share_${currentSession.id}`) {
+      // Chrome bị đóng từ bên ngoài
+      showSection('sec-closed');
+    }
+  });
+
+  // ─── Code digit input logic ───────────────────────────────────
+  const digits = Array.from({ length: 6 }, (_, i) => document.getElementById(`d${i}`));
+
+  digits.forEach((el, i) => {
+    el.addEventListener('input', (e) => {
+      const val = e.target.value.replace(/\D/g, '');
+      e.target.value = val ? val[0] : '';
+      if (val && i < 5) digits[i + 1].focus();
+      el.classList.toggle('filled', !!val);
+      updateCheckBtn();
+    });
+
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !el.value && i > 0) digits[i - 1].focus();
+      if (e.key === 'Enter') checkCode();
+    });
+
+    el.addEventListener('paste', (e) => {
+      const paste = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+      if (paste.length === 6) {
+        paste.split('').forEach((ch, idx) => {
+          digits[idx].value = ch;
+          digits[idx].classList.add('filled');
+        });
+        digits[5].focus();
+        updateCheckBtn();
+        e.preventDefault();
+      }
+    });
+  });
+
+  function getCode() { return digits.map(d => d.value).join(''); }
+
+  function updateCheckBtn() {
+    const code = getCode();
+    document.getElementById('btn-check').disabled = (code.length !== 6);
+  }
+
+  function setAlert(containerId, msg, type = 'error') {
+    const el = document.getElementById(containerId);
+    if (!msg) { el.innerHTML = ''; return; }
+    el.innerHTML = `<div class="alert alert-${type}">${type === 'error' ? '❌' : '✅'} ${msg}</div>`;
+  }
+
+  // ─── Sections ─────────────────────────────────────────────────
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function goBack() {
+    setAlert('preview-alert', '');
+    showSection('sec-code');
+  }
+
+  // ─── Step 1: Kiểm tra code ────────────────────────────────────
+  async function checkCode() {
+    const code = getCode();
+    if (code.length !== 6) return;
+
+    document.getElementById('btn-check').disabled = true;
+    setAlert('code-alert', '');
+
+    digits.forEach(d => d.classList.remove('error'));
+
+    try {
+      const res = await fetch('/api/share/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+      });
+      const data = await res.json();
+
+      if (!data.valid) {
+        digits.forEach(d => d.classList.add('error'));
+        setAlert('code-alert', data.error || 'Mã không hợp lệ', 'error');
+        document.getElementById('btn-check').disabled = false;
+        return;
+      }
+
+      // Hiển thị preview
+      currentCode = code;
+      currentShare = data.share;
+      showPreview(data.share);
+
+    } catch (e) {
+      setAlert('code-alert', 'Lỗi kết nối server', 'error');
+      document.getElementById('btn-check').disabled = false;
+    }
+  }
+
+  function showPreview(share) {
+    document.getElementById('preview-avatar').textContent = share.profileAvatar || '🦁';
+    document.getElementById('preview-name').textContent   = share.profileName;
+
+    const expText = share.expiresAt
+      ? `Hết hạn: ${new Date(share.expiresAt).toLocaleString('vi-VN')}`
+      : 'Không giới hạn thời gian';
+    const joinText = share.maxJoins > 0
+      ? ` · ${share.joinCount}/${share.maxJoins} lượt`
+      : '';
+    document.getElementById('preview-desc').textContent = expText + joinText;
+
+    // Permission tags
+    const perms = share.permissions || {};
+    const permLabels = {
+      readOnly:        '👁 Chỉ xem',
+      devTools:        '🔧 DevTools',
+      incognito:       '🕵 Ẩn danh',
+      extensionAccess: '🧩 Extensions',
+    };
+    const tags = Object.entries(perms)
+      .filter(([, v]) => v)
+      .map(([k]) => permLabels[k] ? `<span class="perm-tag">${permLabels[k]}</span>` : '')
+      .join('');
+    document.getElementById('preview-perms').innerHTML = tags || '<span class="perm-tag">✅ Truy cập đầy đủ</span>';
+
+    showSection('sec-preview');
+  }
+
+  // ─── Step 2-5: Join (5 bước với animation) ───────────────────
+  async function joinWorkspace() {
+    document.getElementById('btn-join').disabled = true;
+    setAlert('preview-alert', '');
+
+    const clientName = document.getElementById('client-name').value.trim();
+
+    showSection('sec-joining');
+
+    // Bước 0: Kiểm tra mã
+    setStep(0, 'running');
+    await sleep(300);
+    setStep(0, 'done', '✓');
+
+    // Bước 1: Kiểm tra quyền
+    setStep(1, 'running');
+    await sleep(400);
+    setStep(1, 'done', '✓');
+
+    // Bước 2: Clone Workspace (gọi API join — phần nặng)
+    setStep(2, 'running', 'Đang clone...');
+    try {
+      const joinRes = await fetch('/api/share/join', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: currentCode, clientName }),
+      });
+      const joinData = await joinRes.json();
+
+      if (!joinData.success) {
+        setStep(2, 'failed', '✗');
+        setAlert('joining-alert', joinData.error || 'Lỗi clone workspace', 'error');
+        return;
+      }
+
+      currentSession = joinData.session;
+      setStep(2, 'done', '✓');
+
+      // Bước 3: Launch Chrome
+      setStep(3, 'running', 'Đang mở...');
+      const launchRes = await fetch(`/api/share/launch/${currentSession.id}`, { method: 'POST' });
+      const launchData = await launchRes.json();
+
+      if (!launchData.success) {
+        setStep(3, 'failed', '✗');
+        setAlert('joining-alert', launchData.error || launchData.message || 'Không mở được Chrome', 'error');
+        return;
+      }
+      setStep(3, 'done', '✓');
+
+      // Bước 4: Tiếp tục Workspace
+      setStep(4, 'running', 'Khởi động...');
+      await sleep(700);
+      setStep(4, 'done', '✓');
+
+      await sleep(500);
+      showRunning();
+
+    } catch (e) {
+      setAlert('joining-alert', 'Lỗi kết nối: ' + e.message, 'error');
+    }
+  }
+
+  function setStep(idx, state, status = '') {
+    const el = document.getElementById(`step-${idx}`);
+    el.className = `step ${state}`;
+    const statusEl = document.getElementById(`step-${idx}-status`);
+
+    if (state === 'running') {
+      statusEl.innerHTML = `<div class="spinner"></div>`;
+    } else {
+      statusEl.textContent = status;
+    }
+  }
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  function showRunning() {
+    if (!currentSession) return;
+    document.getElementById('run-avatar').textContent = currentSession.profileAvatar || '🦁';
+    document.getElementById('run-name').textContent   = currentSession.profileName + ' — bản clone của bạn';
+    showSection('sec-running');
+  }
+
+  // ─── Đóng session ─────────────────────────────────────────────
+  async function closeSession() {
+    if (!currentSession) return;
+    if (!confirm('Đóng session sẽ tắt Chrome và xóa bản clone. Tiếp tục?')) return;
+
+    try {
+      await fetch(`/api/share/close/${currentSession.id}`, { method: 'POST' });
+    } catch { /* ignore */ }
+
+    showSection('sec-closed');
+  }
+
+  // ─── Init: focus digit đầu ─────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    digits[0].focus();
+  });
+</script>
+</body>
